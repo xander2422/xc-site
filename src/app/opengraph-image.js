@@ -1,97 +1,36 @@
-import { ImageResponse } from 'next/og';
+import { ImageResponse } from "next/og";
+import content from "../content";
 
-export const runtime = 'edge';
-export const alt = 'Xander Cayetano | Entrepreneur, Growth Strategist, Builder';
+// Edge runtime: Next 14.2's @vercel/og Node build fails on Windows paths at prerender.
+export const runtime = "edge";
+export const alt = content.meta.title;
 export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+export const contentType = "image/png";
 
 export default async function Image() {
+  const { hero } = content;
   return new ImageResponse(
     (
       <div
         style={{
-          background: '#0A0A0A',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          textAlign: 'center',
-          padding: '60px 80px',
-          position: 'relative',
+          background: "#0A0A0A",
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          padding: "72px 80px",
         }}
       >
-        {/* Subtle radial glow */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '800px',
-            height: '500px',
-            background: 'radial-gradient(ellipse at center, rgba(237,232,208,0.04) 0%, transparent 70%)',
-          }}
-        />
-
-        <p
-          style={{
-            color: '#8A8578',
-            fontSize: 18,
-            letterSpacing: '0.25em',
-            textTransform: 'uppercase',
-            fontFamily: 'sans-serif',
-            fontWeight: 400,
-            marginBottom: 32,
-          }}
-        >
-          Entrepreneur · Growth Strategist · Builder
-        </p>
-
-        <h1
-          style={{
-            fontFamily: 'serif',
-            fontSize: 96,
-            fontWeight: 700,
-            color: '#EDE8D0',
-            lineHeight: 1.05,
-            letterSpacing: '-0.02em',
-            margin: 0,
-          }}
-        >
-          Xander Cayetano
-        </h1>
-
-        <p
-          style={{
-            color: '#B5B0A0',
-            fontSize: 24,
-            fontFamily: 'sans-serif',
-            fontWeight: 400,
-            marginTop: 28,
-            maxWidth: 700,
-            lineHeight: 1.5,
-          }}
-        >
-          Marketing systems that drive real revenue. Founder of Revvoo.
-        </p>
-
-        {/* Bottom accent line */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 48,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 60,
-            height: 2,
-            background: '#EDE8D0',
-            opacity: 0.3,
-          }}
-        />
+        <div style={{ display: "flex", color: "#7D7B74", fontSize: 26, marginBottom: 28 }}>
+          {hero.label.join("  /  ")}
+        </div>
+        <div style={{ display: "flex", fontFamily: "serif", fontSize: 128, color: "#F2EFE6", lineHeight: 0.92, letterSpacing: "-0.02em" }}>
+          {hero.firstName} {hero.lastName}
+        </div>
+        <div style={{ display: "flex", width: 80, height: 3, background: "#B9BC8C", marginTop: 44 }} />
       </div>
     ),
-    { ...size }
+    size
   );
 }

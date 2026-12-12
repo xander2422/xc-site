@@ -1,112 +1,136 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap');
+:root {
+  --font-sans: var(--font-geist-sans);
+  --bg: #0A0A0A;
+  --text: #F2EFE6;
+  --muted: #7D7B74;
+  --line: rgba(242, 239, 230, 0.09);
+  --surface: #141413;
+  --accent: #B9BC8C;
+  --cream: #F2EFE6;
+  --gutter: clamp(20px, 5vw, 64px);
+  --maxw: 1200px;
+  --nav-h: 68px;
+}
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
 }
 
 body {
-  background: #0A0A0A;
-  color: #EDE8D0;
-  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  position: relative;
 }
 
-/* Subtle noise grain texture overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px 256px;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Atmospheric radial glows */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(237,232,208,0.025) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(237,232,208,0.015) 0%, transparent 50%);
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-::selection {
-  background: #EDE8D0;
-  color: #0A0A0A;
-}
-
-input, textarea {
-  box-sizing: border-box;
-}
-
-input::placeholder, textarea::placeholder {
-  color: #5A5750;
-  opacity: 1;
+img {
+  display: block;
+  max-width: 100%;
 }
 
 :focus-visible {
-  outline: 2px solid #EDE8D0;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-button:focus-visible {
-  outline: 2px solid #EDE8D0;
-  outline-offset: 2px;
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-/* Desktop nav links */
-@media (min-width: 769px) {
-  .nav-desktop-links {
-    display: flex !important;
-  }
-  .nav-hamburger {
-    display: none !important;
-  }
-  .section-indicator {
-    display: flex !important;
-  }
+.label {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
 }
 
-@media (max-width: 768px) {
-  .grid-responsive {
-    grid-template-columns: 1fr !important;
-  }
-  .nav-desktop-links {
-    display: none !important;
-  }
-  .nav-hamburger {
-    display: flex !important;
-  }
-  .hero-cta-group {
-    gap: 10px !important;
-  }
-  .hero-cta-group button {
-    padding: 16px 36px !important;
-  }
-  .footer-inner {
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center;
-    gap: 20px !important;
-  }
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  color: var(--bg);
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: #fff;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.link-arrow:hover {
+  color: var(--text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
