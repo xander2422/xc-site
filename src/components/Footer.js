@@ -1,4 +1,6 @@
+import Image from "next/image";
 import content from "../content";
+import logo from "../../public/logo-cream.png.webp";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -7,7 +9,10 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <p>© {new Date().getFullYear()} Xander Cayetano</p>
+        <p className={styles.brand}>
+          <Image src={logo} alt="" width={22} height={22} />
+          © {new Date().getFullYear()} Xander Cayetano
+        </p>
         <ul className={styles.socials}>
           {socials.map((s) => (
             <li key={s.name}>

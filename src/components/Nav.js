@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import content from "../content";
+import Image from "next/image";
 import { navLinks } from "../lib/nav";
+import logo from "../../public/logo-cream.png.webp";
 import styles from "./Nav.module.css";
 
 export default function Nav({ hasVideos = false }) {
@@ -32,7 +34,8 @@ export default function Nav({ hasVideos = false }) {
     <header className={`${styles.nav} ${scrolled || open ? styles.solid : ""}`}>
       <div className={styles.inner}>
         <a href="#top" className={styles.name} onClick={close}>
-          {firstName} {lastName}
+          <Image src={logo} alt="" width={30} height={30} priority className={styles.logo} />
+          <span>{firstName} {lastName}</span>
         </a>
 
         <nav aria-label="Main" className={styles.links}>

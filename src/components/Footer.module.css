@@ -26,3 +26,9 @@
 .socials a:hover {
   color: var(--text);
 }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

@@ -7,12 +7,11 @@
 .text {
   position: relative;
   z-index: 1;
-  margin-top: -72px;
-  padding: 0 var(--gutter) 32px;
+  padding: 4px var(--gutter) 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 22px;
+  gap: 16px;
 }
 
 .sep {
@@ -38,25 +37,33 @@
   gap: 20px;
 }
 
+/* Phones: the stats read as one quiet line with hairline dividers */
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 420px;
-  margin-top: 18px;
+  display: flex;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  flex: 1;
+  padding: 0 14px;
+  border-left: 1px solid var(--line);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
 .stat dd {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  background: var(--surface);
-  border-radius: 6px;
-  padding: 14px 14px 12px;
+  gap: 2px;
 }
 
 .statValue {
-  font-size: 30px;
+  font-size: 26px;
 }
 
 .statLabel {
@@ -68,7 +75,7 @@
   position: relative;
   order: -1;
   /* Phones: a tight head-and-shoulders crop, so the name, intro and client row fit the first screen */
-  height: min(34svh, 330px);
+  height: min(32svh, 310px);
 }
 
 .img {
@@ -87,7 +94,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 55%);
+  background: linear-gradient(0deg, var(--bg) 0%, transparent 40%);
   pointer-events: none;
 }
 
@@ -98,7 +105,35 @@
   }
 
   .text {
-    margin-top: 0;
+    gap: 22px;
+  }
+
+  /* Desktop keeps the stat tiles */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 420px;
+    margin-top: 18px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .stat,
+  .stat:first-child {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .stat dd {
+    gap: 4px;
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 14px 14px 12px;
+  }
+
+  .statValue {
+    font-size: 30px;
   }
 
   .text {
@@ -117,5 +152,36 @@
     background:
       linear-gradient(90deg, var(--bg) 0%, transparent 35%),
       linear-gradient(0deg, var(--bg) 0%, transparent 18%);
+  }
+}
+
+/* Phones: the photo settles in, then the text rises in one line at a time */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .img {
+    animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .text > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .text > :nth-child(1) { animation-delay: 0.15s; }
+  .text > :nth-child(2) { animation-delay: 0.22s; }
+  .text > :nth-child(3) { animation-delay: 0.29s; }
+  .text > :nth-child(4) { animation-delay: 0.36s; }
+  .text > :nth-child(5) { animation-delay: 0.43s; }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
