@@ -28,3 +28,11 @@ export function validateLead(input = {}) {
 export function topicFromHash(hash) {
   return hash === "#book" ? "consultation" : null;
 }
+
+// Honeypot field: a name no browser autofills, so real visitors never trip it.
+export const HONEYPOT = "hp_x7";
+
+const FIELD_ORDER = ["name", "email", "topic", "message"];
+export function firstErrorField(errors = {}) {
+  return FIELD_ORDER.find((f) => errors[f]) ?? null;
+}

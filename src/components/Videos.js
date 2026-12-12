@@ -1,11 +1,9 @@
 import content from "../content";
-import { getLatestVideos } from "../lib/youtube";
 import VideoCard from "./VideoCard";
 import styles from "./Videos.module.css";
 
-export default async function Videos() {
-  const { channelId, channelUrl } = content.youtube;
-  const videos = await getLatestVideos(channelId, 3);
+export default function Videos({ videos = [] }) {
+  const { channelUrl } = content.youtube;
   if (videos.length === 0) return null;
 
   return (

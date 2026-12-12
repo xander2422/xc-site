@@ -2,16 +2,11 @@
 
 import { useEffect, useState } from "react";
 import content from "../content";
+import { navLinks } from "../lib/nav";
 import styles from "./Nav.module.css";
 
-const LINKS = [
-  ["Journey", "#journey"],
-  ["Services", "#services"],
-  ["Videos", "#videos"],
-  ["FAQ", "#faq"],
-].filter(([, href]) => href !== "#videos" || content.youtube.channelId);
-
-export default function Nav() {
+export default function Nav({ hasVideos = false }) {
+  const LINKS = navLinks(hasVideos);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { firstName, lastName } = content.hero;

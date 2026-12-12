@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import content, { TOPICS } from "../content";
 import { submitLead } from "../app/actions";
-import { topicFromHash } from "../lib/lead";
+import { topicFromHash, firstErrorField, HONEYPOT } from "../lib/lead";
 import styles from "./ContactForm.module.css";
 
 function SubmitButton({ label }) {
@@ -55,9 +55,16 @@ export default function ContactForm() {
     if (state.values?.topic) setTopic(state.values.topic);
   }, [state]);
 
+  // Move focus so keyboard and screen-reader users hear what happened.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (state.status === "invalid") document.getElementById(firstErrorField(state.errors))?.focus();
+    if (state.status === "success") doneRef.current?.focus();
+  }, [state]);
+
   if (state.status === "success") {
     return (
-      <div className={styles.done} role="status">
+      <div ref={doneRef} tabIndex={-1} className={styles.done} role="status">
         <p className="display">{c.success}</p>
       </div>
     );
@@ -107,8 +114,8 @@ export default function ContactForm() {
 
       {/* Honeypot: hidden from people, tempting to bots */}
       <div className={styles.trap} aria-hidden="true">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={HONEYPOT}>Leave this empty</label>
+        <input id={HONEYPOT} name={HONEYPOT} tabIndex={-1} autoComplete="off" />
       </div>
 
       <div>

@@ -8,17 +8,22 @@ import Consulting from "../components/Consulting";
 import Faq from "../components/Faq";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import content from "../content";
+import { getLatestVideos } from "../lib/youtube";
 
-export default function Home() {
+export default async function Home() {
+  // One fetch decides both the section and its nav link, so they never disagree.
+  const videos = await getLatestVideos(content.youtube.channelId, 3);
+
   return (
     <>
-      <Nav />
+      <Nav hasVideos={videos.length > 0} />
       <main>
         <Hero />
         <Marquee />
         <Journey />
         <Services />
-        <Videos />
+        <Videos videos={videos} />
         <Consulting />
         <Faq />
         <Contact />

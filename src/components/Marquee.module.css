@@ -55,3 +55,38 @@
     animation: none;
   }
 }
+
+/* No motion: show every client as a still, wrapping list */
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    height: auto;
+    padding: 18px var(--gutter);
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+
+  .lead {
+    flex-basis: 100%;
+  }
+
+  .window {
+    flex-basis: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    width: auto;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding-right: 0;
+    white-space: normal;
+  }
+
+  .list[aria-hidden="true"] {
+    display: none;
+  }
+}

@@ -2,13 +2,14 @@ vi.mock("../src/lib/mailer.js", () => ({ sendLeadEmail: vi.fn() }));
 
 import { sendLeadEmail } from "../src/lib/mailer.js";
 import { submitLead } from "../src/app/actions.js";
+import { HONEYPOT } from "../src/lib/lead.js";
 
 const fd = (o) => {
   const f = new FormData();
   Object.entries(o).forEach(([k, v]) => f.set(k, v));
   return f;
 };
-const good = { name: "Ana", email: "ana@shop.com", message: "Hi", topic: "consultation", company: "" };
+const good = { name: "Ana", email: "ana@shop.com", message: "Hi", topic: "consultation" };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -31,7 +32,9 @@ test("invalid returns errors and the typed values, sends nothing", async () => {
 });
 
 test("honeypot filled: fake success, nothing sent", async () => {
-  expect((await submitLead(null, fd({ ...good, company: "Spam Inc" }))).status).toBe("success");
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  expect((await submitLead(null, fd({ ...good, [HONEYPOT]: "Spam Inc" }))).status).toBe("success");
+  expect(warn).toHaveBeenCalledTimes(1);
   expect(sendLeadEmail).not.toHaveBeenCalled();
 });
 

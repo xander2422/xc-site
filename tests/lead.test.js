@@ -33,3 +33,15 @@ test("hash preset", () => {
   expect(topicFromHash("#faq")).toBeNull();
   expect(topicFromHash("")).toBeNull();
 });
+
+import { HONEYPOT, firstErrorField } from "../src/lib/lead.js";
+
+test("honeypot field name is not something browsers autofill", () => {
+  expect(HONEYPOT).not.toMatch(/company|organi[sz]ation|name|email|phone|address|tel|url/i);
+});
+
+test("firstErrorField follows form order", () => {
+  expect(firstErrorField({ message: "x", email: "y" })).toBe("email");
+  expect(firstErrorField({ topic: "x" })).toBe("topic");
+  expect(firstErrorField({})).toBeNull();
+});
