@@ -20,3 +20,9 @@ test("faq has four entries including Nightshift", () => {
   expect(content.faq).toHaveLength(4);
   expect(content.faq.some((f) => f.q === "What is Nightshift?")).toBe(true);
 });
+
+test("consultation explains how booking works", () => {
+  expect(content.consulting.steps).toHaveLength(3);
+  expect(content.consulting.cta).toBe("Request a session");
+  expect(content.contact.consultNote).toMatch(/payment link/);
+});

@@ -5,7 +5,10 @@
 }
 
 .text {
-  padding: 40px var(--gutter) 56px;
+  position: relative;
+  z-index: 1;
+  margin-top: -72px;
+  padding: 0 var(--gutter) 56px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -63,13 +66,20 @@
 
 .photo {
   position: relative;
-  aspect-ratio: 3 / 4;
   order: -1;
+  /* Phones: a head-and-shoulders crop, so the name and intro show on first screen */
+  height: min(46svh, 440px);
 }
 
 .img {
   object-fit: cover;
-  object-position: center top;
+  object-position: center 12%;
+}
+
+@media (min-width: 768px) {
+  .img {
+    object-position: center top;
+  }
 }
 
 /* Fade the photo into the page */
@@ -77,7 +87,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+  background: linear-gradient(0deg, var(--bg) 0%, transparent 55%);
   pointer-events: none;
 }
 
@@ -85,6 +95,10 @@
   .hero {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     min-height: min(100svh, 900px);
+  }
+
+  .text {
+    margin-top: 0;
   }
 
   .text {
@@ -96,6 +110,7 @@
     order: 0;
     aspect-ratio: auto;
     min-height: 100%;
+    height: auto;
   }
 
   .photo::after {

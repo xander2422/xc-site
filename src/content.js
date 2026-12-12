@@ -106,7 +106,12 @@ const content = {
       "Ad spend optimization",
       "Clear action plan you can execute immediately",
     ],
-    cta: "Book your session",
+    steps: [
+      "Send a request with the form below.",
+      "I reply within a day with available times and a payment link.",
+      "We meet for 60 minutes and you leave with a plan.",
+    ],
+    cta: "Request a session",
   },
 
   faq: [
@@ -131,7 +136,8 @@ const content = {
   contact: {
     label: "Contact",
     title: "The next chapter could include you.",
-    body: "Projects, consultations, AI agents, or just a conversation.",
+    body: "Request a strategy call, ask about a project or AI agents, or just say hi. Every message comes straight to me.",
+    consultNote: "For consultations, I'll reply within a day with available times and a payment link. You're not charged until we pick a time.",
     submit: "Send message",
     success: "Thanks, I'll get back to you within a day or two.",
     error: "Something went wrong sending your message.",

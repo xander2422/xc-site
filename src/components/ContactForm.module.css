@@ -107,3 +107,10 @@ textarea.input {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.note {
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 1.5;
+  margin-top: 4px;
+}

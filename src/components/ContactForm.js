@@ -91,10 +91,12 @@ export default function ContactForm() {
 
       <Field id="topic" label="What's it about?" error={errors.topic}>
         <select id="topic" name="topic" value={topic} onChange={(e) => setTopic(e.target.value)} required
-          aria-invalid={!!errors.topic} aria-describedby={describe("topic")} className={styles.input}>
+          aria-invalid={!!errors.topic}
+          aria-describedby={[describe("topic"), topic === "consultation" ? "topic-note" : null].filter(Boolean).join(" ") || undefined} className={styles.input}>
           <option value="" disabled>Pick one</option>
           {TOPICS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
         </select>
+        {topic === "consultation" && <p id="topic-note" className={styles.note}>{c.consultNote}</p>}
       </Field>
 
       <Field id="message" label="Message" error={errors.message}>

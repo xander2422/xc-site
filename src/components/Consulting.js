@@ -25,6 +25,12 @@ export default function Consulting() {
           <ul className={styles.bullets}>
             {c.bullets.map((b) => <li key={b}>{b}</li>)}
           </ul>
+          <div className={styles.how}>
+            <h4 className={styles.howTitle}>How it works</h4>
+            <ol className={styles.steps}>
+              {c.steps.map((s) => <li key={s}>{s}</li>)}
+            </ol>
+          </div>
           <a href="#book" className={`btn ${styles.cta}`}>
             {c.cta} <span aria-hidden="true">→</span>
           </a>
