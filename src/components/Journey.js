@@ -2,6 +2,7 @@
 
 import content from "../content";
 import useActiveChapter from "../lib/useActiveChapter";
+import VideoCard from "./VideoCard";
 import styles from "./Journey.module.css";
 
 const anchor = (id) => `chapter-${id}`;
@@ -61,6 +62,11 @@ export default function Journey() {
                         </div>
                       ))}
                     </dl>
+                  )}
+                  {c.videoId && (
+                    <div className={styles.video}>
+                      <VideoCard id={c.videoId} title={c.title} />
+                    </div>
                   )}
                 </>
               )}

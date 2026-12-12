@@ -9,7 +9,7 @@ const LINKS = [
   ["Services", "#services"],
   ["Videos", "#videos"],
   ["FAQ", "#faq"],
-];
+].filter(([, href]) => href !== "#videos" || content.youtube.channelId);
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);

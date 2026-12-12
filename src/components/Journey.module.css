@@ -163,3 +163,8 @@
 
   /* Mobile shows the year inside the chapter; on desktop the rail does. */
 }
+
+.video {
+  margin-top: 24px;
+  max-width: 420px;
+}
