@@ -1,0 +1,109 @@
+.form {
+  display: grid;
+  gap: 22px;
+}
+
+.row {
+  display: grid;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(242, 239, 230, 0.2);
+  border-radius: 0;
+  padding: 10px 0;
+  font-size: 16px;
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: #4f4e4a;
+}
+
+.input[aria-invalid="true"] {
+  border-bottom-color: #d98c7a;
+}
+
+select.input {
+  appearance: none;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+select.input option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.error {
+  font-size: 13px;
+  color: #d98c7a;
+}
+
+.formError {
+  font-size: 14px;
+  color: #d98c7a;
+  border-left: 2px solid #d98c7a;
+  padding-left: 12px;
+}
+
+.formError a {
+  text-decoration: underline;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.done {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+
+.done p {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+}
+
+@media (min-width: 600px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
