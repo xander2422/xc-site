@@ -2,6 +2,7 @@ import Nav from "../components/Nav";
 import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import Journey from "../components/Journey";
+import Statement from "../components/Statement";
 import Services from "../components/Services";
 import Videos from "../components/Videos";
 import Consulting from "../components/Consulting";
@@ -22,6 +23,7 @@ export default async function Home() {
         <Hero />
         <Marquee />
         <Journey />
+        <Statement />
         <Services />
         <Videos videos={videos} />
         <Consulting />

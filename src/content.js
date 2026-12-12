@@ -46,14 +46,14 @@ const content = {
       year: "2019",
       title: "The spark",
       size: "full",
-      body: "Studying marketing, sales psychology, and what actually makes businesses grow. Not theory. Real-world, hands-on testing.",
+      body: "Studying what actually makes businesses grow.",
     },
     {
       id: "consulting",
       year: "2021",
       title: "Ten industries, one playbook",
       size: "full",
-      body: "Launched my consulting practice and worked with businesses across California. Funnels, ads and systems that delivered for clients in 10+ industries.",
+      body: "Launched my practice. Funnels, ads and systems across 10+ industries.",
       stats: [
         { value: "10–30x", label: "ROAS for clients" },
         { value: "80+", label: "projects launched" },
@@ -64,7 +64,7 @@ const content = {
       year: "2024",
       title: "Creative Electron & beyond",
       size: "full",
-      body: "Worked with companies like Creative Electron and Harris Farms, building marketing infrastructure that drove measurable growth.",
+      body: "Built marketing infrastructure for Creative Electron and Harris Farms.",
     },
     {
       id: "revvoo",
@@ -78,16 +78,19 @@ const content = {
       year: "Now",
       title: "Freelance marketing & Nightshift",
       size: "full",
-      body: "Freelance marketing for businesses I believe in, and building Nightshift: AI agents we build and manage for your business or personal life.",
+      body: "Freelance marketing, and building Nightshift's AI agents.",
     },
   ],
 
+  // A single big line between the journey and services, for breathing room
+  statement: { lead: "Marketing that's measured,", em: "not guessed." },
+
   services: [
-    { title: "Growth strategy", body: "Full-funnel marketing strategy designed to attract, convert, and retain customers predictably." },
-    { title: "Paid advertising", body: "High-performance ad campaigns across Meta, Google, and beyond. Built for ROI, not vanity metrics." },
-    { title: "Funnels & systems", body: "End-to-end sales funnels, automation, and CRM systems that turn leads into revenue." },
-    { title: "Brand & web", body: "Websites, landing pages, and brand identities that look premium and convert." },
-    { title: "AI agents", body: "Through Nightshift, we build and manage AI agents for your business or personal life." },
+    { title: "Growth strategy", body: "Full-funnel plans that grow predictably." },
+    { title: "Paid advertising", body: "Ads built for ROI, not vanity." },
+    { title: "Funnels & systems", body: "Funnels and automation that close leads." },
+    { title: "Brand & web", body: "Sites and brands that look premium and convert." },
+    { title: "AI agents", body: "Agents built and run by Nightshift." },
   ],
 
   // Owner fills these in. Empty channelId hides the Videos section.

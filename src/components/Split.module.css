@@ -6,9 +6,9 @@
 .inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 88px var(--gutter);
+  padding: 64px var(--gutter);
   display: grid;
-  gap: 36px;
+  gap: 28px;
 }
 
 .heading {

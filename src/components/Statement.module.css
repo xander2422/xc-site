@@ -1,0 +1,24 @@
+.statement {
+  border-bottom: 1px solid var(--line);
+}
+
+.line {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 72px var(--gutter);
+  font-size: clamp(40px, 6.4vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.em {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .line {
+    padding: 144px var(--gutter);
+  }
+}

@@ -26,3 +26,10 @@ test("consultation explains how booking works", () => {
   expect(content.consulting.cta).toBe("Request a session");
   expect(content.contact.consultNote).toMatch(/payment link/);
 });
+
+test("middle of the page stays short and scannable", () => {
+  expect(content.statement.lead).toBeTruthy();
+  expect(content.statement.em).toBeTruthy();
+  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(70));
+  content.services.forEach((s) => expect(s.body.length).toBeLessThanOrEqual(50));
+});

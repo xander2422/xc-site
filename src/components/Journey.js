@@ -50,6 +50,7 @@ export default function Journey() {
                 </p>
               ) : (
                 <>
+                  <span className={`display ${styles.bigYear}`}>{c.year}</span>
                   <p className={styles.meta}>{String(i + 1).padStart(2, "0")} · {c.year}</p>
                   <h3 className={`display ${styles.title}`}>{c.title}</h3>
                   <p className={styles.body}>{c.body}</p>
