@@ -1,0 +1,250 @@
+.journey {
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.rail {
+  padding: 56px 0 8px;
+}
+
+.years {
+  display: none;
+}
+
+.chapters {
+  list-style: none;
+}
+
+.chapter {
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+}
+
+.chapter:first-child {
+  border-top: 0;
+  padding-top: 20px;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: clamp(30px, 3.6vw, 40px);
+  margin-bottom: 14px;
+}
+
+.body {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px));
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 14px 14px 12px;
+}
+
+.statValue {
+  font-size: 30px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Short chapter: one line */
+.short {
+  padding: 20px 0;
+}
+
+.shortLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.shortLine .meta {
+  margin: 0;
+}
+
+.shortTitle {
+  font-weight: 500;
+}
+
+.shortBody {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .rail {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    padding: 56px 0;
+  }
+
+  .years {
+    display: block;
+    list-style: none;
+    margin-top: 18px;
+  }
+
+  .year {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 2.4;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .year:hover {
+    color: var(--text);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3a3a36;
+    transition: background 0.2s ease;
+  }
+
+  .active {
+    color: var(--text);
+  }
+
+  .active .dot {
+    background: var(--accent);
+  }
+
+  .chapters {
+    border-left: 1px solid var(--line);
+  }
+
+  .chapter {
+    padding: 48px 0 48px 48px;
+  }
+
+  .chapter:first-child {
+    padding-top: 56px;
+  }
+
+  .short {
+    padding: 24px 0 24px 48px;
+  }
+
+  /* Mobile shows the year inside the chapter; on desktop the rail does. */
+}
+
+.video {
+  margin-top: 24px;
+  max-width: 420px;
+}
+
+.bigYear {
+  display: none;
+}
+
+/* Phones: a timeline. A thin line runs down the left with a dot at each
+   chapter, and a large pale year anchors each one. */
+@media (max-width: 767px) {
+  .chapters {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 16px;
+  }
+
+  .chapters::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 28px;
+    bottom: 12px;
+    width: 1px;
+    background: linear-gradient(var(--accent), var(--line) 85%);
+    opacity: 0.6;
+  }
+
+  .chapter {
+    position: relative;
+    padding: 22px 0;
+    border-top: 0;
+  }
+
+  .chapter:first-child {
+    padding-top: 12px;
+  }
+
+  .chapter::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 38px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+  }
+
+  .chapter:first-child::before {
+    top: 28px;
+  }
+
+  .short::before {
+    top: 27px;
+    width: 7px;
+    height: 7px;
+    left: -27px;
+    border-color: var(--muted);
+  }
+
+  .bigYear {
+    display: block;
+    font-size: 44px;
+    line-height: 1;
+    color: rgba(242, 239, 230, 0.16);
+    margin-bottom: 4px;
+  }
+
+  .chapter:not(.short) .meta {
+    display: none;
+  }
+
+  .title {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .stats {
+    margin-top: 16px;
+  }
+}

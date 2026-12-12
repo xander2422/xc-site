@@ -1,0 +1,35 @@
+import content, { TOPICS } from "../src/content.js";
+
+test("chapters: unique ids, exactly one short chapter (revvoo), last is Now", () => {
+  const ids = content.chapters.map((c) => c.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(content.chapters.filter((c) => c.size === "short").map((c) => c.id)).toEqual(["revvoo"]);
+  expect(content.chapters.at(-1).year).toBe("Now");
+});
+
+test("no Revvoo outside its chapter", () => {
+  const { chapters, ...rest } = content;
+  expect(JSON.stringify(rest)).not.toMatch(/revvoo/i);
+});
+
+test("topics include consultation first", () => {
+  expect(TOPICS[0].value).toBe("consultation");
+});
+
+test("faq has four entries including Nightshift", () => {
+  expect(content.faq).toHaveLength(4);
+  expect(content.faq.some((f) => f.q === "What is Nightshift?")).toBe(true);
+});
+
+test("consultation explains how booking works", () => {
+  expect(content.consulting.steps).toHaveLength(3);
+  expect(content.consulting.cta).toBe("Request a session");
+  expect(content.contact.consultNote).toMatch(/payment link/);
+});
+
+test("middle of the page stays short and scannable", () => {
+  expect(content.statement.lead).toBeTruthy();
+  expect(content.statement.em).toBeTruthy();
+  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(70));
+  content.services.forEach((s) => expect(s.body.length).toBeLessThanOrEqual(50));
+});

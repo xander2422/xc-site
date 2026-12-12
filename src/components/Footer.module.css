@@ -1,0 +1,34 @@
+.footer {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 28px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.socials {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.socials a {
+  transition: color 0.2s ease;
+}
+
+.socials a:hover {
+  color: var(--text);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

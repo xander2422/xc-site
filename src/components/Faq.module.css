@@ -1,0 +1,40 @@
+.list {
+  border-bottom: 1px solid var(--line);
+}
+
+.item {
+  border-top: 1px solid var(--line);
+}
+
+.q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  font-size: 17px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.q::-webkit-details-marker {
+  display: none;
+}
+
+.icon {
+  flex: none;
+  font-size: 20px;
+  color: var(--muted);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.item[open] .icon {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+.a {
+  color: var(--muted);
+  max-width: 62ch;
+  padding: 0 0 24px;
+}

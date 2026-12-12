@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCabcdefghijklmnopqrstuv"/>
+ <id>yt:channel:abcdefghijklmnopqrstuv</id>
+ <yt:channelId>abcdefghijklmnopqrstuv</yt:channelId>
+ <title>Test Channel</title>
+ <entry>
+  <id>yt:video:AAAAAAAAAA1</id>
+  <yt:videoId>AAAAAAAAAA1</yt:videoId>
+  <title>Ads &amp; funnels that actually work</title>
+  <published>2026-12-01T17:00:00+00:00</published>
+  <media:group><media:title>Ads &amp; funnels that actually work</media:title></media:group>
+ </entry>
+ <entry>
+  <id>yt:video:BBBBBBBBB-2</id>
+  <yt:videoId>BBBBBBBBB-2</yt:videoId>
+  <title>Why &quot;growth hacks&quot; fail</title>
+  <published>2026-11-20T17:00:00+00:00</published>
+ </entry>
+ <entry>
+  <id>yt:video:CCCCCCCCC_3</id>
+  <yt:videoId>CCCCCCCCC_3</yt:videoId>
+  <title>Building AI agents 🤖 for small business</title>
+  <published>2026-11-10T17:00:00+00:00</published>
+ </entry>
+ <entry>
+  <id>yt:video:DDDDDDDDDD4</id>
+  <yt:videoId>DDDDDDDDDD4</yt:videoId>
+  <title>Literal &amp;quot; stays as text</title>
+  <published>2026-11-01T17:00:00+00:00</published>
+ </entry>
+</feed>

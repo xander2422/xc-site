@@ -1,0 +1,107 @@
+.consulting {
+  background: var(--cream);
+  color: var(--bg);
+}
+
+.inner {
+  align-items: center;
+}
+
+.label,
+.body,
+.detail {
+  color: #5f5d57;
+}
+
+.title {
+  font-size: clamp(44px, 5.4vw, 64px);
+}
+
+.body {
+  max-width: 40ch;
+}
+
+.offer {
+  border: 1px solid rgba(10, 10, 10, 0.16);
+  border-radius: 6px;
+  padding: 28px;
+}
+
+.offerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+}
+
+.offerName {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.detail {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.price {
+  font-size: 44px;
+}
+
+.bullets {
+  list-style: none;
+  padding: 18px 0 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.bullets li::before {
+  content: "— ";
+  color: #8a887f;
+}
+
+.cta {
+  background: var(--bg);
+  color: var(--cream);
+}
+
+.cta:hover {
+  background: #222;
+}
+
+.how {
+  border-top: 1px solid rgba(10, 10, 10, 0.12);
+  padding: 18px 0 24px;
+}
+
+.howTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f5d57;
+  margin-bottom: 10px;
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: #3a3935;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+}
+
+.steps li::before {
+  content: counter(step);
+  font-size: 12px;
+  color: #8a887f;
+  padding-top: 2px;
+}
