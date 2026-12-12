@@ -7,7 +7,7 @@
 .text {
   position: relative;
   z-index: 1;
-  padding: 4px var(--gutter) 28px;
+  padding: 22px var(--gutter) 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -75,7 +75,7 @@
   position: relative;
   order: -1;
   /* Phones: a tight head-and-shoulders crop, so the name, intro and client row fit the first screen */
-  height: min(32svh, 310px);
+  height: min(30svh, 290px);
 }
 
 .img {

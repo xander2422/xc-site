@@ -91,7 +91,7 @@ const content = {
   ],
 
   // Owner fills these in. Empty channelId hides the Videos section.
-  youtube: { channelId: "", channelUrl: "" },
+  youtube: { channelId: "UCrTgKY6e1lGG0GnbpQuazKw", channelUrl: "https://www.youtube.com/@xandercayetano" },
 
   consulting: {
     label: "Consulting",
@@ -145,7 +145,7 @@ const content = {
   },
 
   socials: [
-    { name: "YouTube", url: "" },
+    { name: "YouTube", url: "https://www.youtube.com/@xandercayetano" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/xander-cayetano-8a39381b3" },
     { name: "Instagram", url: "https://www.instagram.com/xander_cayetano/" },
   ],
