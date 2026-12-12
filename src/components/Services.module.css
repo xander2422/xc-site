@@ -1,0 +1,39 @@
+.list {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.num {
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.body {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .body {
+    grid-column: 3;
+  }
+}

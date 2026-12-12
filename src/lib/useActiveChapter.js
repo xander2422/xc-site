@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// Returns the id of the last element whose top has scrolled above 40% of the
+// Returns the id of the last element whose top has scrolled above the middle of the
 // viewport. Short elements can't slip past it the way they can with a narrow
 // IntersectionObserver band.
 export default function useActiveChapter(ids) {
@@ -15,7 +15,7 @@ export default function useActiveChapter(ids) {
 
     const update = () => {
       frame = 0;
-      const line = window.innerHeight * 0.4;
+      const line = window.innerHeight * 0.5;
       let current = list[0];
       for (const id of list) {
         const el = document.getElementById(id);

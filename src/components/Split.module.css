@@ -1,0 +1,35 @@
+/* Shared two-column section layout: heading left, content right. */
+.section {
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 88px var(--gutter);
+  display: grid;
+  gap: 36px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  font-size: clamp(36px, 4.4vw, 52px);
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 48px;
+    padding: 112px var(--gutter);
+  }
+}

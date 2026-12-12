@@ -1,0 +1,73 @@
+.consulting {
+  background: var(--cream);
+  color: var(--bg);
+}
+
+.inner {
+  align-items: center;
+}
+
+.label,
+.body,
+.detail {
+  color: #5f5d57;
+}
+
+.title {
+  font-size: clamp(44px, 5.4vw, 64px);
+}
+
+.body {
+  max-width: 40ch;
+}
+
+.offer {
+  border: 1px solid rgba(10, 10, 10, 0.16);
+  border-radius: 6px;
+  padding: 28px;
+}
+
+.offerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+}
+
+.offerName {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.detail {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.price {
+  font-size: 44px;
+}
+
+.bullets {
+  list-style: none;
+  padding: 18px 0 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.bullets li::before {
+  content: "— ";
+  color: #8a887f;
+}
+
+.cta {
+  background: var(--bg);
+  color: var(--cream);
+}
+
+.cta:hover {
+  background: #222;
+}
