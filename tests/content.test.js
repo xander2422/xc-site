@@ -1,0 +1,22 @@
+import content, { TOPICS } from "../src/content.js";
+
+test("chapters: unique ids, exactly one short chapter (revvoo), last is Now", () => {
+  const ids = content.chapters.map((c) => c.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(content.chapters.filter((c) => c.size === "short").map((c) => c.id)).toEqual(["revvoo"]);
+  expect(content.chapters.at(-1).year).toBe("Now");
+});
+
+test("no Revvoo outside its chapter", () => {
+  const { chapters, ...rest } = content;
+  expect(JSON.stringify(rest)).not.toMatch(/revvoo/i);
+});
+
+test("topics include consultation first", () => {
+  expect(TOPICS[0].value).toBe("consultation");
+});
+
+test("faq has four entries including Nightshift", () => {
+  expect(content.faq).toHaveLength(4);
+  expect(content.faq.some((f) => f.q === "What is Nightshift?")).toBe(true);
+});
