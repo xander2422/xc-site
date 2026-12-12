@@ -134,3 +134,8 @@ img {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* While the intro reveal plays, the hero waits for the curtain to lift */
+html[data-splash="play"] {
+  --intro-delay: 1.45s;
+}

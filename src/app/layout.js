@@ -1,6 +1,8 @@
 import { GeistSans } from "geist/font/sans";
 import { Instrument_Serif } from "next/font/google";
 import content from "../content";
+import Splash from "../components/Splash";
+import { SPLASH_SCRIPT } from "../lib/splash";
 import "./globals.css";
 
 const display = Instrument_Serif({
@@ -50,8 +52,10 @@ const personLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${display.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${display.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        <Splash />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}

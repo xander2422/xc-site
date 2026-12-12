@@ -1,0 +1,101 @@
+/* Hidden unless the pre-paint script chose to play it */
+.splash {
+  display: none;
+}
+
+:global(html[data-splash="play"]) .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  animation: lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.35s both;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+:global(html[data-splash="play"]) .content {
+  animation: drift 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1.3s both;
+}
+
+.mark {
+  object-fit: contain;
+}
+
+:global(html[data-splash="play"]) .mark {
+  animation: focus 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.line {
+  display: block;
+  width: 120px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: center;
+}
+
+:global(html[data-splash="play"]) .line {
+  animation: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+}
+
+.nameMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 2px;
+}
+
+.name {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+:global(html[data-splash="play"]) .name {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+}
+
+/* Logo comes into focus */
+@keyframes focus {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.94);
+  }
+}
+
+/* Hairline draws out from the center */
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Name rises out of a mask */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Contents ease up and away as the curtain lifts */
+@keyframes drift {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+/* Curtain lifts to reveal the page */
+@keyframes lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
