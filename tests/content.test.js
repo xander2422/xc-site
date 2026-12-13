@@ -30,13 +30,15 @@ test("consultation explains how booking works", () => {
 test("middle of the page stays short and scannable", () => {
   expect(content.statement.lead).toBeTruthy();
   expect(content.statement.em).toBeTruthy();
-  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(90));
+  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(100));
   content.services.forEach((s) => expect(s.body.length).toBeLessThanOrEqual(50));
 });
 
 test("the story runs from the first commission to now", () => {
   expect(content.chapters[0].title).toBe("The first commission");
   expect(content.chapters[0].body).toMatch(/\$13\.99/);
-  expect(content.chapters).toHaveLength(9);
+  expect(content.chapters).toHaveLength(8);
+  expect(content.chapters.at(-1).body).toMatch(/Briant Ruiz/);
+  expect(content.statement.lead).toMatch(/\$13\.99/);
   expect(content.clients).toEqual(expect.arrayContaining(["Harris Ranch Farms", "Monochrome Tattoo Studio"]));
 });

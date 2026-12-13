@@ -20,7 +20,7 @@ const content = {
     firstName: "Xander",
     lastName: "Cayetano",
     intro:
-      "Freelance marketer and founder of Nightshift. I build the marketing and AI systems that help businesses grow.",
+      "I turn attention into revenue for brands, from local shops to Harris Ranch. Founder of Nightshift.",
     primaryCta: "Book a consultation",
     secondaryCta: "Read the journey",
     stats: [
@@ -84,16 +84,9 @@ const content = {
     {
       id: "san-diego",
       year: "2025",
-      title: "San Diego",
+      title: "San Diego & Creative Electron",
       size: "full",
-      body: "Moved to San Diego with my girlfriend and our two cats to start the next chapter.",
-    },
-    {
-      id: "creative-electron",
-      year: "2026",
-      title: "Creative Electron",
-      size: "full",
-      body: "Led short-form content for an X-ray technology company serving Apple, SpaceX and LEGO.",
+      body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Apple, SpaceX and LEGO.",
     },
     {
       id: "revvoo",
@@ -107,7 +100,7 @@ const content = {
       year: "Now",
       title: "Hero Ink & Nightshift",
       size: "full",
-      body: "Running marketing and sales for Hero Ink, and building AI agents through Nightshift.",
+      body: "Running marketing and sales for Hero Ink with founder Briant Ruiz, and building Nightshift.",
       stats: [
         { value: "$300K", label: "revenue for Hero Ink" },
         { value: "$20K", label: "in ad spend" },
@@ -116,7 +109,7 @@ const content = {
   ],
 
   // A single big line between the journey and services, for breathing room
-  statement: { lead: "Marketing that's measured,", em: "not guessed." },
+  statement: { lead: "From a $13.99 commission", em: "to $300K in client revenue." },
 
   services: [
     { title: "Growth strategy", body: "Full-funnel plans that grow predictably." },
