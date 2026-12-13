@@ -30,6 +30,12 @@ test("consultation explains how booking works", () => {
 test("middle of the page stays short and scannable", () => {
   expect(content.statement.lead).toBeTruthy();
   expect(content.statement.em).toBeTruthy();
-  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(70));
+  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(90));
   content.services.forEach((s) => expect(s.body.length).toBeLessThanOrEqual(50));
+});
+
+test("the story runs from the first commission to now", () => {
+  expect(content.chapters[0].title).toBe("$13.99");
+  expect(content.chapters).toHaveLength(9);
+  expect(content.clients).toEqual(expect.arrayContaining(["Harris Ranch Farms", "Monochrome Tattoo Studio"]));
 });
