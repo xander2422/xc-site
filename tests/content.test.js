@@ -42,3 +42,15 @@ test("the story runs from the first commission to now", () => {
   expect(content.statement.lead).toMatch(/\$13\.99/);
   expect(content.clients).toEqual(expect.arrayContaining(["Harris Ranch Farms", "Monochrome Tattoo Studio"]));
 });
+
+test("services read as a growth operator's full stack", () => {
+  expect(content.hero.label[0]).toBe("Growth operator");
+  expect(content.services.map((s) => s.title)).toEqual([
+    "Growth strategy",
+    "Paid ads",
+    "Content & video",
+    "Funnels & sales",
+    "Web & brand",
+    "AI agents",
+  ]);
+});

@@ -9,9 +9,9 @@ export default function Services() {
         <div className={split.heading}>
           <p className="label">What I do</p>
           <h2 id="services-title" className={`display ${split.title}`}>
-            Systems that
+            Growth operator.
             <br />
-            drive revenue.
+            Whatever moves revenue.
           </h2>
         </div>
 

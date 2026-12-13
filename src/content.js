@@ -16,7 +16,7 @@ const content = {
   },
 
   hero: {
-    label: ["Marketing", "AI agents", "California"],
+    label: ["Growth operator", "AI agents", "California"],
     firstName: "Xander",
     lastName: "Cayetano",
     intro:
@@ -112,11 +112,12 @@ const content = {
   statement: { lead: "From a $13.99 commission", em: "to $300K in client revenue." },
 
   services: [
-    { title: "Growth strategy", body: "Full-funnel plans that grow predictably." },
-    { title: "Paid advertising", body: "Ads built for ROI, not vanity." },
-    { title: "Funnels & systems", body: "Funnels and automation that close leads." },
-    { title: "Brand & web", body: "Sites and brands that look premium and convert." },
-    { title: "AI agents", body: "Agents built and run by Nightshift." },
+    { title: "Growth strategy", body: "Find the bottleneck. Fix it first." },
+    { title: "Paid ads", body: "10–30x ROAS across clients." },
+    { title: "Content & video", body: "Short-form and brand films that sell." },
+    { title: "Funnels & sales", body: "From first click to closed deal." },
+    { title: "Web & brand", body: "Sites that look premium and convert." },
+    { title: "AI agents", body: "Automation built and run by Nightshift." },
   ],
 
   // Owner fills these in. Empty channelId hides the Videos section.
