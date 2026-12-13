@@ -35,7 +35,8 @@ test("middle of the page stays short and scannable", () => {
 });
 
 test("the story runs from the first commission to now", () => {
-  expect(content.chapters[0].title).toBe("$13.99");
+  expect(content.chapters[0].title).toBe("The first commission");
+  expect(content.chapters[0].body).toMatch(/\$13\.99/);
   expect(content.chapters).toHaveLength(9);
   expect(content.clients).toEqual(expect.arrayContaining(["Harris Ranch Farms", "Monochrome Tattoo Studio"]));
 });
