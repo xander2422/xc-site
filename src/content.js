@@ -83,7 +83,7 @@ const content = {
     },
     {
       id: "san-diego",
-      year: "2026",
+      year: "2025",
       title: "San Diego",
       size: "full",
       body: "Moved with no plan: just a dream, my girlfriend and our two cats.",
