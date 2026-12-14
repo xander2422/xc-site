@@ -11,27 +11,28 @@ const content = {
   meta: {
     title: "Xander Cayetano | Freelance Marketer & Founder of Nightshift",
     description:
-      "Freelance marketing and AI agents. Systems that help businesses grow, proven across 10+ industries.",
+      "Freelance marketing and AI agents. Systems that help businesses grow, proven across 15+ industries.",
     url: "https://xandercayetano.com",
   },
 
   hero: {
-    label: ["Marketing", "AI agents", "California"],
+    label: ["Growth operator", "AI agents", "California"],
     firstName: "Xander",
     lastName: "Cayetano",
     intro:
-      "Freelance marketer and founder of Nightshift. I build the marketing and AI systems that help businesses grow.",
+      "I turn attention into revenue for brands, from local shops to Harris Ranch. Founder of Nightshift.",
     primaryCta: "Book a consultation",
     secondaryCta: "Read the journey",
     stats: [
       { value: "10–30x", label: "ROAS" },
-      { value: "80+", label: "projects" },
-      { value: "10+", label: "industries" },
+      { value: "100+", label: "clients" },
+      { value: "15+", label: "industries" },
     ],
   },
 
   clients: [
-    "Harris Farms",
+    "Harris Ranch Farms",
+    "Monochrome Tattoo Studio",
     "Creative Electron",
     "Madera Community College",
     "Milan Institute",
@@ -43,54 +44,80 @@ const content = {
   chapters: [
     {
       id: "spark",
-      year: "2019",
-      title: "The spark",
+      year: "2021",
+      title: "The first commission",
       size: "full",
-      body: "Studying what actually makes businesses grow.",
+      body: "A $13.99 affiliate commission in high school. Small, but proof the model worked.",
     },
     {
-      id: "consulting",
-      year: "2021",
-      title: "Ten industries, one playbook",
+      id: "camera",
+      year: "2022",
+      title: "The first camera",
       size: "full",
-      body: "Launched my practice. Funnels, ads and systems across 10+ industries.",
+      body: "Funded my first camera with mental hospital overtime, then left to freelance full-time.",
+    },
+    {
+      id: "valley",
+      year: "2023",
+      title: "Building the client base",
+      size: "full",
+      body: "Cold outreach to local businesses led to Monochrome Tattoo and Madera Community College.",
       stats: [
-        { value: "10–30x", label: "ROAS for clients" },
-        { value: "80+", label: "projects launched" },
+        { value: "100+", label: "clients" },
+        { value: "15+", label: "industries" },
       ],
     },
     {
-      id: "creative-electron",
+      id: "fresno",
       year: "2024",
-      title: "Creative Electron & beyond",
+      title: "Full-funnel marketing",
       size: "full",
-      body: "Built marketing infrastructure for Creative Electron and Harris Farms.",
+      body: "Expanded from video into funnels, web, paid ads and SEO for clients across Fresno.",
+    },
+    {
+      id: "harris-ranch",
+      year: "2025",
+      title: "Full circle",
+      size: "full",
+      body: "Produced the whiskey brand launch for Harris Ranch, where I'd started as a busser at 15.",
+    },
+    {
+      id: "san-diego",
+      year: "2025",
+      title: "San Diego & Creative Electron",
+      size: "full",
+      body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Apple, SpaceX and LEGO.",
     },
     {
       id: "revvoo",
-      year: "2025",
+      year: "2026",
       title: "Revvoo",
       size: "short",
-      body: "A short chapter building a product from the playbook.",
+      body: "Launched a mobile-mechanic marketplace in 30 days. It processed real jobs before closing.",
     },
     {
       id: "now",
       year: "Now",
-      title: "Freelance marketing & Nightshift",
+      title: "Hero Ink & Nightshift",
       size: "full",
-      body: "Freelance marketing, and building Nightshift's AI agents.",
+      body: "Running marketing and sales for Hero Ink with founder Briant Ruiz, and building Nightshift.",
+      stats: [
+        { value: "$300K", label: "revenue for Hero Ink" },
+        { value: "$20K", label: "in ad spend" },
+      ],
     },
   ],
 
   // A single big line between the journey and services, for breathing room
-  statement: { lead: "Marketing that's measured,", em: "not guessed." },
+  statement: { lead: "From a $13.99 commission", em: "to $300K in client revenue." },
 
   services: [
-    { title: "Growth strategy", body: "Full-funnel plans that grow predictably." },
-    { title: "Paid advertising", body: "Ads built for ROI, not vanity." },
-    { title: "Funnels & systems", body: "Funnels and automation that close leads." },
-    { title: "Brand & web", body: "Sites and brands that look premium and convert." },
-    { title: "AI agents", body: "Agents built and run by Nightshift." },
+    { title: "Growth strategy", body: "Find the bottleneck. Fix it first." },
+    { title: "Paid ads", body: "10–30x ROAS across clients." },
+    { title: "Content & video", body: "Short-form and brand films that sell." },
+    { title: "Funnels & sales", body: "From first click to closed deal." },
+    { title: "Web & brand", body: "Sites that look premium and convert." },
+    { title: "AI agents", body: "Automation built and run by Nightshift." },
   ],
 
   // Owner fills these in. Empty channelId hides the Videos section.
