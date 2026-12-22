@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import content, { TOPICS } from "../src/content.js";
 
 test("chapters: unique ids, exactly one short chapter (revvoo), last is Now", () => {
@@ -65,4 +66,14 @@ test("Creative Electron's customers are not named", () => {
   const all = JSON.stringify(content);
   expect(all).not.toMatch(/\b(Apple|SpaceX|LEGO)\b/i);
   expect(all).toMatch(/Fortune 500/);
+});
+
+test("the first camera chapter shows the first shoot; every photo exists and is described", () => {
+  const photos = content.chapters.flatMap((c) => c.photos ?? []);
+  expect(content.chapters.find((c) => c.id === "camera").photos[0].src).toBe("/journey/first-shoot.jpg");
+  photos.forEach((p) => {
+    expect(existsSync(new URL(`../public${p.src}`, import.meta.url))).toBe(true);
+    expect(p.alt.length).toBeGreaterThan(10);
+    expect(p.width && p.height).toBeTruthy();
+  });
 });

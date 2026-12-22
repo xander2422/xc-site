@@ -40,7 +40,8 @@ const content = {
     "Strength Valley",
   ],
 
-  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title }] }
+  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title }],
+  //   photos?: [{ src, width, height, alt, caption? }] }
   chapters: [
     {
       id: "spark",
@@ -55,6 +56,15 @@ const content = {
       title: "The first camera",
       size: "full",
       body: "Funded my first camera with mental hospital overtime, then left to freelance full-time.",
+      photos: [
+        {
+          src: "/journey/first-shoot.jpg",
+          width: 1126,
+          height: 1408,
+          alt: "Xander filming with a camera on a gimbal inside a food shop",
+          caption: "My first ever shoot",
+        },
+      ],
     },
     {
       id: "valley",
