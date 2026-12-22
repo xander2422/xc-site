@@ -60,3 +60,9 @@ test("Full circle shows the Harris Ranch films, Closing Remarks first", () => {
   expect(videos[0]).toEqual({ id: "niqSxNwpLpA", title: "Closing Remarks" });
   videos.forEach((v) => expect(v.id).toMatch(/^[\w-]{11}$/));
 });
+
+test("Creative Electron's customers are not named", () => {
+  const all = JSON.stringify(content);
+  expect(all).not.toMatch(/\b(Apple|SpaceX|LEGO)\b/i);
+  expect(all).toMatch(/Fortune 500/);
+});

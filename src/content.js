@@ -87,7 +87,7 @@ const content = {
       year: "2025",
       title: "San Diego & Creative Electron",
       size: "full",
-      body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Apple, SpaceX and LEGO.",
+      body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Fortune 500 companies.",
     },
     {
       id: "revvoo",
