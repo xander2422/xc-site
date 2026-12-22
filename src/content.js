@@ -60,7 +60,7 @@ const content = {
         {
           src: "/journey/first-shoot.jpg",
           width: 1126,
-          height: 1408,
+          height: 1000,
           alt: "Xander filming with a camera on a gimbal inside a food shop",
           caption: "My first ever shoot",
         },
