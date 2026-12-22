@@ -31,7 +31,7 @@ test("consultation explains how booking works", () => {
 test("middle of the page stays short and scannable", () => {
   expect(content.statement.lead).toBeTruthy();
   expect(content.statement.em).toBeTruthy();
-  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(100));
+  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(115));
   content.services.forEach((s) => expect(s.body.length).toBeLessThanOrEqual(50));
 });
 

@@ -55,7 +55,7 @@ const content = {
       year: "2022",
       title: "The first camera",
       size: "full",
-      body: "Funded my first camera with mental hospital overtime, then left to freelance full-time.",
+      body: "Funded my first camera working overtime in the kitchen of a mental hospital, then left to freelance full-time.",
       photos: [
         {
           src: "/journey/first-shoot.jpg",
