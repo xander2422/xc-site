@@ -76,9 +76,9 @@ export default function Journey() {
                     </div>
                   )}
                   {c.videos?.length > 0 && (
-                    <div className={styles.films}>
+                    <div className={`${styles.films} ${c.videos.every((v) => v.vertical) ? styles.shorts : ""}`}>
                       {c.videos.map((v) => (
-                        <VideoCard key={v.id} id={v.id} title={v.title} />
+                        <VideoCard key={v.id} id={v.id} title={v.title} vertical={v.vertical} />
                       ))}
                     </div>
                   )}

@@ -10,6 +10,10 @@
   background: var(--surface);
 }
 
+.vertical {
+  aspect-ratio: 9 / 16;
+}
+
 .media {
   position: absolute;
   inset: 0;

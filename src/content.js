@@ -40,7 +40,7 @@ const content = {
     "Strength Valley",
   ],
 
-  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title }],
+  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title, vertical? }],
   //   photos?: [{ src, width, height, alt, caption? }] }
   chapters: [
     {
@@ -101,6 +101,10 @@ const content = {
       title: "San Diego & Creative Electron",
       size: "full",
       body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Fortune 500 companies.",
+      videos: [
+        { id: "6frPpPcm7qQ", title: "Real vs. fake iPhone, X-rayed", vertical: true },
+        { id: "H_KArr1zguo", title: "PS1 vs. PS5: what changed inside", vertical: true },
+      ],
     },
     {
       id: "revvoo",

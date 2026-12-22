@@ -80,3 +80,11 @@ test("the first camera chapter shows the first shoot; every photo exists and is 
     expect(p.width && p.height).toBeTruthy();
   });
 });
+
+test("San Diego chapter shows the two vertical Creative Electron shorts", () => {
+  const { videos } = content.chapters.find((c) => c.id === "san-diego");
+  expect(videos).toEqual([
+    { id: "6frPpPcm7qQ", title: "Real vs. fake iPhone, X-rayed", vertical: true },
+    { id: "H_KArr1zguo", title: "PS1 vs. PS5: what changed inside", vertical: true },
+  ]);
+});
