@@ -23,7 +23,7 @@ export function parseFeed(xml) {
     .filter((v) => /^[\w-]{11}$/.test(v.id));
 }
 
-export async function getLatestVideos(channelId, limit = 3) {
+export async function getLatestVideos(channelId, limit = 3, exclude = []) {
   if (!channelId) return [];
   try {
     const res = await fetch(
@@ -31,7 +31,9 @@ export async function getLatestVideos(channelId, limit = 3) {
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return [];
-    return parseFeed(await res.text()).slice(0, limit);
+    return parseFeed(await res.text())
+      .filter((v) => !exclude.includes(v.id))
+      .slice(0, limit);
   } catch {
     return [];
   }

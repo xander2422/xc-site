@@ -14,7 +14,9 @@ import { getLatestVideos } from "../lib/youtube";
 
 export default async function Home() {
   // One fetch decides both the section and its nav link, so they never disagree.
-  const videos = await getLatestVideos(content.youtube.channelId, 3);
+  // Films already shown in the journey are left out, so nothing appears twice.
+  const inJourney = content.chapters.flatMap((c) => c.videos ?? []).map((v) => v.id);
+  const videos = await getLatestVideos(content.youtube.channelId, 3, inJourney);
 
   return (
     <>

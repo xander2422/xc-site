@@ -49,3 +49,9 @@ test("limit is applied and the feed url uses the channel id", async () => {
   expect(await getLatestVideos("UCxxxx", 3)).toHaveLength(3);
   expect(spy.mock.calls[0][0]).toBe("https://www.youtube.com/feeds/videos.xml?channel_id=UCxxxx");
 });
+
+test("excluded ids are skipped and later videos fill the gap", async () => {
+  vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(xml));
+  const v = await getLatestVideos("UCxxxx", 3, ["AAAAAAAAAA1"]);
+  expect(v.map((x) => x.id)).toEqual(["BBBBBBBBB-2", "CCCCCCCCC_3", "DDDDDDDDDD4"]);
+});

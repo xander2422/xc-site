@@ -40,7 +40,7 @@ const content = {
     "Strength Valley",
   ],
 
-  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videoId?: string }
+  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title }] }
   chapters: [
     {
       id: "spark",
@@ -79,7 +79,8 @@ const content = {
       year: "2025",
       title: "Full circle",
       size: "full",
-      body: "Produced the whiskey brand launch for Harris Ranch, where I'd started as a busser at 15.",
+      body: "Started at Harris Ranch as a busser at 15. Later directed, filmed and edited their whiskey films.",
+      videos: [{ id: "niqSxNwpLpA", title: "Closing Remarks" }],
     },
     {
       id: "san-diego",

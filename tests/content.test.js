@@ -54,3 +54,9 @@ test("services read as a growth operator's full stack", () => {
     "AI agents",
   ]);
 });
+
+test("Full circle shows the Harris Ranch films, Closing Remarks first", () => {
+  const { videos } = content.chapters.find((c) => c.id === "harris-ranch");
+  expect(videos[0]).toEqual({ id: "niqSxNwpLpA", title: "Closing Remarks" });
+  videos.forEach((v) => expect(v.id).toMatch(/^[\w-]{11}$/));
+});

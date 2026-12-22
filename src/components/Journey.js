@@ -64,9 +64,11 @@ export default function Journey() {
                       ))}
                     </dl>
                   )}
-                  {c.videoId && (
-                    <div className={styles.video}>
-                      <VideoCard id={c.videoId} title={c.title} />
+                  {c.videos?.length > 0 && (
+                    <div className={styles.films}>
+                      {c.videos.map((v) => (
+                        <VideoCard key={v.id} id={v.id} title={v.title} />
+                      ))}
                     </div>
                   )}
                 </>
