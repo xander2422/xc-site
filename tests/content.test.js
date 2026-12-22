@@ -93,3 +93,7 @@ test("headline numbers", () => {
   expect(content.statement.em).toBe("to $600K in client revenue.");
   expect(content.chapters.at(-1).stats.map((s) => s.value)).toEqual(["$300K", "$12K"]);
 });
+
+test("contact section points at the Fillout form", () => {
+  expect(content.contact.filloutId).toBe("5BmyyLvD2ius");
+});

@@ -1,5 +1,5 @@
 import content from "../content";
-import ContactForm from "./ContactForm";
+import FilloutForm from "./FilloutForm";
 import split from "./Split.module.css";
 
 export default function Contact() {
@@ -14,7 +14,7 @@ export default function Contact() {
           <h2 id="contact-title" className={`display ${split.title}`}>{c.title}</h2>
           <p className={split.intro}>{c.body}</p>
         </div>
-        <ContactForm />
+        <FilloutForm id={c.filloutId} note={c.consultNote} />
       </div>
     </section>
   );

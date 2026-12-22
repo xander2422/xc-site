@@ -1,0 +1,20 @@
+/* Starting height only: Fillout resizes the box to fit the form */
+.embed {
+  width: 100%;
+  min-height: 500px;
+}
+
+.note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+/* Fillout pads its own form, so on phones let the box reach the screen edges */
+@media (max-width: 767px) {
+  .embed {
+    width: auto;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
