@@ -88,3 +88,8 @@ test("San Diego chapter shows the two vertical Creative Electron shorts", () => 
     { id: "H_KArr1zguo", title: "PS1 vs. PS5: what changed inside", vertical: true },
   ]);
 });
+
+test("headline numbers", () => {
+  expect(content.statement.em).toBe("to $600K in client revenue.");
+  expect(content.chapters.at(-1).stats.map((s) => s.value)).toEqual(["$300K", "$12K"]);
+});

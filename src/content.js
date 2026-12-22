@@ -121,13 +121,13 @@ const content = {
       body: "Running marketing and sales for Hero Ink with founder Briant Ruiz, and building Nightshift.",
       stats: [
         { value: "$300K", label: "revenue for Hero Ink" },
-        { value: "$20K", label: "in ad spend" },
+        { value: "$12K", label: "in ad spend" },
       ],
     },
   ],
 
   // A single big line between the journey and services, for breathing room
-  statement: { lead: "From a $13.99 commission", em: "to $300K in client revenue." },
+  statement: { lead: "From a $13.99 commission", em: "to $600K in client revenue." },
 
   services: [
     { title: "Growth strategy", body: "Find the bottleneck. Fix it first." },
