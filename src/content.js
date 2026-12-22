@@ -40,7 +40,8 @@ const content = {
     "Strength Valley",
   ],
 
-  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title }] }
+  // { id, year, title, body, size: "full" | "short", stats?: [{ value, label }], videos?: [{ id, title, vertical? }],
+  //   photos?: [{ src, width, height, alt, caption? }] }
   chapters: [
     {
       id: "spark",
@@ -54,7 +55,16 @@ const content = {
       year: "2022",
       title: "The first camera",
       size: "full",
-      body: "Funded my first camera with mental hospital overtime, then left to freelance full-time.",
+      body: "Funded my first camera working overtime in the kitchen of a mental hospital, then left to freelance full-time.",
+      photos: [
+        {
+          src: "/journey/first-shoot.jpg",
+          width: 1126,
+          height: 1000,
+          alt: "Xander filming with a camera on a gimbal inside a food shop",
+          caption: "My first ever shoot",
+        },
+      ],
     },
     {
       id: "valley",
@@ -80,14 +90,21 @@ const content = {
       title: "Full circle",
       size: "full",
       body: "Started at Harris Ranch as a busser at 15. Later directed, filmed and edited their whiskey films.",
-      videos: [{ id: "niqSxNwpLpA", title: "Closing Remarks" }],
+      videos: [
+        { id: "niqSxNwpLpA", title: "Closing Remarks" },
+        { id: "HN58hI7Q0Wo", title: "Fashionably Fast" },
+      ],
     },
     {
       id: "san-diego",
       year: "2025",
       title: "San Diego & Creative Electron",
       size: "full",
-      body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Apple, SpaceX and LEGO.",
+      body: "Moved with my girlfriend and two cats. Led content for X-ray tech serving Fortune 500 companies.",
+      videos: [
+        { id: "6frPpPcm7qQ", title: "Real vs. fake iPhone, X-rayed", vertical: true },
+        { id: "H_KArr1zguo", title: "PS1 vs. PS5: what changed inside", vertical: true },
+      ],
     },
     {
       id: "revvoo",

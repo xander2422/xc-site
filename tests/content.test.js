@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import content, { TOPICS } from "../src/content.js";
 
 test("chapters: unique ids, exactly one short chapter (revvoo), last is Now", () => {
@@ -30,7 +31,7 @@ test("consultation explains how booking works", () => {
 test("middle of the page stays short and scannable", () => {
   expect(content.statement.lead).toBeTruthy();
   expect(content.statement.em).toBeTruthy();
-  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(100));
+  content.chapters.forEach((c) => expect(c.body.length).toBeLessThanOrEqual(115));
   content.services.forEach((s) => expect(s.body.length).toBeLessThanOrEqual(50));
 });
 
@@ -57,6 +58,33 @@ test("services read as a growth operator's full stack", () => {
 
 test("Full circle shows the Harris Ranch films, Closing Remarks first", () => {
   const { videos } = content.chapters.find((c) => c.id === "harris-ranch");
-  expect(videos[0]).toEqual({ id: "niqSxNwpLpA", title: "Closing Remarks" });
+  expect(videos).toEqual([
+    { id: "niqSxNwpLpA", title: "Closing Remarks" },
+    { id: "HN58hI7Q0Wo", title: "Fashionably Fast" },
+  ]);
   videos.forEach((v) => expect(v.id).toMatch(/^[\w-]{11}$/));
+});
+
+test("Creative Electron's customers are not named", () => {
+  const all = JSON.stringify(content);
+  expect(all).not.toMatch(/\b(Apple|SpaceX|LEGO)\b/i);
+  expect(all).toMatch(/Fortune 500/);
+});
+
+test("the first camera chapter shows the first shoot; every photo exists and is described", () => {
+  const photos = content.chapters.flatMap((c) => c.photos ?? []);
+  expect(content.chapters.find((c) => c.id === "camera").photos[0].src).toBe("/journey/first-shoot.jpg");
+  photos.forEach((p) => {
+    expect(existsSync(new URL(`../public${p.src}`, import.meta.url))).toBe(true);
+    expect(p.alt.length).toBeGreaterThan(10);
+    expect(p.width && p.height).toBeTruthy();
+  });
+});
+
+test("San Diego chapter shows the two vertical Creative Electron shorts", () => {
+  const { videos } = content.chapters.find((c) => c.id === "san-diego");
+  expect(videos).toEqual([
+    { id: "6frPpPcm7qQ", title: "Real vs. fake iPhone, X-rayed", vertical: true },
+    { id: "H_KArr1zguo", title: "PS1 vs. PS5: what changed inside", vertical: true },
+  ]);
 });

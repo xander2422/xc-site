@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import content from "../content";
 import useActiveChapter from "../lib/useActiveChapter";
 import VideoCard from "./VideoCard";
@@ -64,10 +65,20 @@ export default function Journey() {
                       ))}
                     </dl>
                   )}
+                  {c.photos?.length > 0 && (
+                    <div className={styles.photos}>
+                      {c.photos.map((p) => (
+                        <figure key={p.src} className={styles.photo}>
+                          <Image src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(min-width: 768px) 320px, 85vw" />
+                          {p.caption && <figcaption>{p.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                   {c.videos?.length > 0 && (
-                    <div className={styles.films}>
+                    <div className={`${styles.films} ${c.videos.every((v) => v.vertical) ? styles.shorts : ""}`}>
                       {c.videos.map((v) => (
-                        <VideoCard key={v.id} id={v.id} title={v.title} />
+                        <VideoCard key={v.id} id={v.id} title={v.title} vertical={v.vertical} />
                       ))}
                     </div>
                   )}

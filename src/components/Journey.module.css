@@ -164,12 +164,38 @@
   /* Mobile shows the year inside the chapter; on desktop the rail does. */
 }
 
+.photos {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 320px));
+  gap: 20px 16px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.photo figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 /* Films sit side by side when there is room, stacked on phones */
 .films {
   margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 420px));
   gap: 20px 16px;
+}
+
+/* Vertical shorts pair up even on phones */
+.shorts {
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 20px 12px;
 }
 
 .bigYear {
