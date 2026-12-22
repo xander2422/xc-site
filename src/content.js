@@ -90,7 +90,10 @@ const content = {
       title: "Full circle",
       size: "full",
       body: "Started at Harris Ranch as a busser at 15. Later directed, filmed and edited their whiskey films.",
-      videos: [{ id: "niqSxNwpLpA", title: "Closing Remarks" }],
+      videos: [
+        { id: "niqSxNwpLpA", title: "Closing Remarks" },
+        { id: "HN58hI7Q0Wo", title: "Fashionably Fast" },
+      ],
     },
     {
       id: "san-diego",

@@ -58,7 +58,10 @@ test("services read as a growth operator's full stack", () => {
 
 test("Full circle shows the Harris Ranch films, Closing Remarks first", () => {
   const { videos } = content.chapters.find((c) => c.id === "harris-ranch");
-  expect(videos[0]).toEqual({ id: "niqSxNwpLpA", title: "Closing Remarks" });
+  expect(videos).toEqual([
+    { id: "niqSxNwpLpA", title: "Closing Remarks" },
+    { id: "HN58hI7Q0Wo", title: "Fashionably Fast" },
+  ]);
   videos.forEach((v) => expect(v.id).toMatch(/^[\w-]{11}$/));
 });
 
